@@ -1,0 +1,11 @@
+{
+  "name": "simple-crm",
+  "version": "1.0.0",
+  "description": "Jednoduchy online CRM system s import/export",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test"
+  }
+}

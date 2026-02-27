@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRM Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="topbar">
+        <div>
+          <h1>CRM zákazníci</h1>
+          <p class="subtitle">Jednoduchý online prehľad a správa zákazníkov</p>
+        </div>
+        <div class="actions">
+          <button id="addBtn">+ Nový zákazník</button>
+          <button id="exportBtn" class="secondary">Export CSV</button>
+          <label class="upload secondary">
+            Import CSV
+            <input id="importInput" type="file" accept=".csv,text/csv" hidden />
+          </label>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Meno</th>
+                <th>Firma</th>
+                <th>Email</th>
+                <th>Telefón</th>
+                <th>Status</th>
+                <th>Poznámky</th>
+                <th>Akcie</th>
+              </tr>
+            </thead>
+            <tbody id="customersBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="customerDialog">
+      <form id="customerForm" method="dialog">
+        <h2 id="dialogTitle">Nový zákazník</h2>
+        <div class="grid">
+          <label> Meno <input name="firstName" required /> </label>
+          <label> Priezvisko <input name="lastName" required /> </label>
+          <label> Email <input name="email" type="email" /> </label>
+          <label> Telefón <input name="phone" /> </label>
+          <label> Firma <input name="company" /> </label>
+          <label>
+            Status
+            <select name="status">
+              <option value="Lead">Lead</option>
+              <option value="Aktívny">Aktívny</option>
+              <option value="Neaktívny">Neaktívny</option>
+            </select>
+          </label>
+          <label class="full"> Poznámky <textarea name="notes" rows="3"></textarea> </label>
+        </div>
+        <menu>
+          <button type="button" id="cancelBtn" class="secondary">Zrušiť</button>
+          <button type="submit">Uložiť</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
